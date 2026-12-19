@@ -1,0 +1,8 @@
+<!-- Copyright Orange contributors. SPDX-License-Identifier: MIT -->
+<resources>
+    <string name="accent_orange">柑橘橙</string>
+    <string name="orange_wake_hint">说「小橙小橙」唤醒我</string>
+    <string name="orange_listening_hint">我在听，可以接着说</string>
+    <string name="orange_phone_settings">语音唤醒、操作屏幕与应用权限</string>
+    <string name="orange_model_settings">选择处理复杂任务的模型</string>
+</resources>

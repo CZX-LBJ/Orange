@@ -1,0 +1,9 @@
+<!-- Modified by Orange contributors for 1.0.8-orange.9. Original Mika code: Apache-2.0. Orange changes: MIT. -->
+<resources>
+    <string name="relock_guard_title">Tugas membuka kunci ponsel</string>
+    <string name="relock_guard_body">Orange akan mengunci ponsel lagi setelah tugas selesai. Jika Orange berhenti tiba-tiba, periksa apakah ponsel terkunci.</string>
+    <string name="relock_failed_title">Ponsel mungkin masih terbuka</string>
+    <string name="relock_failed_body">Orange tidak dapat memastikan ponsel telah terkunci lagi. Periksa dan kunci sendiri.</string>
+    <string name="unlock_recovery_title">Buka kunci untuk melanjutkan tugas</string>
+    <string name="unlock_recovery_body">Ponsel terkunci saat tugas berjalan dan pembukaan otomatis tidak berhasil. Buka sendiri dan tugas akan berlanjut.</string>
+</resources>

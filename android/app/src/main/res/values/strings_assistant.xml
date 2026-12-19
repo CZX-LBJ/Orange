@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified by Orange contributors for 1.0.8-orange.9. Original Mika code: Apache-2.0. Orange changes: MIT. -->
+<resources>
+    <!-- Mika as the default digital assistant: the panel a long press opens, and the row in capsule settings. -->
+    <string name="assistant_hint">Ask Orange…</string>
+    <string name="assistant_screen_busy">Another task is using the screen. Wait for it to finish or stop it first.</string>
+    <string name="assistant_main_mode">This screen</string>
+    <string name="chat_screen_real">Real screen</string>
+    <string name="chat_screen_connect">Virtual screen disconnected · Set up</string>
+    <string name="chat_screen_accessibility">Accessibility unavailable · Set up</string>
+    <string name="chat_screen_next">New tasks will use %1$s. Running tasks will stay on their screen.</string>
+    <string name="assistant_fast">Fast</string>
+    <string name="assistant_on_device">Accessibility is ready. Control this screen without a computer.</string>
+    <string name="assistant_optional_connection">Virtual display connection (optional)</string>
+    <string name="assistant_paced">Normal</string>
+    <string name="assistant_virtual_mode">Virtual screen</string>
+    <string name="assistant_tip">Tap the mic and speak. Pause to send, or hold to talk and release to send.</string>
+    <string name="assistant_back">Go back</string>
+    <string name="assistant_home">Go home</string>
+    <string name="assistant_down">Scroll down</string>
+    <string name="assistant_unavailable">Unlock your phone and enable Orange accessibility first.</string>
+    <string name="assistant_blocked">This action is unavailable on the current screen.</string>
+    <string name="assistant_ambiguous">Several apps have that name. Please specify which one to open.</string>
+    <string name="assistant_failed">Could not complete that step. Check the current screen.</string>
+    <string name="assistant_no_entry">Could not identify a search control. Stopped.</string>
+    <string name="assistant_no_input">Could not verify the search field or its contents. Stopped.</string>
+    <string name="assistant_no_result">Query entered. Could not confirm the results.</string>
+    <string name="assistant_this_screen">this screen</string>
+    <string name="assistant_screen_reading">Reading the screen…</string>
+    <string name="assistant_screen_of">The %1$s screen will be sent</string>
+    <string name="assistant_screen_dropped">The %1$s screen won’t be sent</string>
+    <string name="assistant_screen_blocked">Can’t see the %1$s screen</string>
+    <string name="assistant_screen_remove">Don’t send</string>
+    <string name="assistant_screen_add">Send screen</string>
+    <string name="assistant_share_blocked">%1$s isn’t shared with Orange yet</string>
+    <string name="assistant_shortcut">Ask Orange</string>
+    <string name="assistant_mic">Tap to speak, pause to send</string>
+    <string name="assistant_role_title">Default digital assistant</string>
+    <string name="assistant_role_on">Long-press the power or home button to call Orange with the current screen</string>
+    <string name="assistant_role_off">Set Orange as the default digital assistant to call it with a long press, no capsule needed</string>
+    <string name="assistant_role_held">On</string>
+    <string name="assistant_role_not_held">Off</string>
+    <string name="assistant_role_set_now">Set it with the built-in helper</string>
+    <string name="assistant_role_set_failed">Couldn’t set it. Choose Orange in system settings instead.</string>
+</resources>

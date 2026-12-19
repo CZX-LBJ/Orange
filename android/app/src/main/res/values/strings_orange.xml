@@ -1,0 +1,8 @@
+<!-- Copyright Orange contributors. SPDX-License-Identifier: MIT -->
+<resources>
+    <string name="accent_orange">Tangerine</string>
+    <string name="orange_wake_hint">Say “小橙小橙” to start</string>
+    <string name="orange_listening_hint">Listening for your next step</string>
+    <string name="orange_phone_settings">Voice wake-up, screens and app access</string>
+    <string name="orange_model_settings">Choose a model for complex tasks</string>
+</resources>

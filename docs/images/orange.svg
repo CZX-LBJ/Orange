@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 496" width="1280" height="496" role="img" aria-labelledby="name desc">
+<title id="name">Orange 小橙 · 一次唤醒，接着说</title>
+<desc id="desc">语音交互示意。用户先让小橙打开邮箱，在看到收件箱后追问第一封邮件是谁发的。</desc>
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2=".92" y2=".6"><stop stop-color="#FFFAF1"/><stop offset="1" stop-color="#FFE8CB"/></linearGradient>
+  <linearGradient id="fruit" x1=".15" y1="0" x2=".8" y2="1"><stop stop-color="#FF9630"/><stop offset=".68" stop-color="#EF5917"/><stop offset="1" stop-color="#D9420F"/></linearGradient>
+  <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF9044"/><stop offset="1" stop-color="#F77332"/></linearGradient>
+  <clipPath id="page"><rect width="1280" height="496" rx="34"/></clipPath>
+  <g id="mark">
+    <path fill="#47714B" d="M48 24C47 4 70 -3 88 3 83 18 69 30 48 24Z"/>
+    <path d="M48 31Q47 17 37 12" stroke="#674627" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path fill="url(#fruit)" d="M48 25C81 18 99 41 95 66 92 90 71 103 49 103S6 90 3 66C-1 41 16 18 48 25Z"/>
+    <path d="M21 45Q25 38 35 37" stroke="#FFBD78" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M26 61v8m11-15v22m12-31v39m12-32v25m11-17v10" stroke="#fff" stroke-width="6.6" stroke-linecap="round"/>
+  </g>
+</defs>
+<g clip-path="url(#page)" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif">
+  <rect width="1280" height="496" fill="url(#paper)"/>
+  <circle cx="1080" cy="286" r="377" fill="#FFD9AE"/>
+  <circle cx="1080" cy="286" r="314" fill="#FFBC83"/>
+  <circle cx="1080" cy="286" r="256" fill="url(#tile)"/>
+  <path d="M666 388C774 331 790 228 919 228S1032 390 1160 371Q1259 357 1315 245" stroke="#FFF3DB" stroke-width="3" fill="none" opacity=".78" stroke-dasharray="3 10" stroke-linecap="round"/>
+  <g fill="#302219">
+    <use href="#mark" transform="translate(80 69) scale(.82)"/>
+    <text x="178" y="138" font-size="69" font-weight="750" letter-spacing="-3">Orange</text>
+    <text x="438" y="134" font-size="32" font-weight="600" fill="#9F3F17">小橙</text>
+    <text x="78" y="263" font-size="62" font-weight="750" letter-spacing="-1.5">一次唤醒，接着说。</text>
+    <text x="82" y="322" font-size="27" fill="#68503E">在当前应用里，用语音指挥下一步。</text>
+    <path d="M85 396v9m10-16v23m10-35v46m10-34v22m10-27v33m10-21v8" stroke="#CE4A11" stroke-width="5" stroke-linecap="round"/>
+    <text x="157" y="409" font-size="22" font-weight="600" fill="#754528">Android</text>
+    <path d="M263 392v18" stroke="#CDA17C" stroke-width="2"/>
+    <text x="283" y="409" font-size="21" fill="#754528">中文语音助手</text>
+  </g>
+  <g transform="translate(887 45)">
+    <rect x="10" y="14" width="282" height="488" rx="48" fill="#9C401F" opacity=".2"/>
+    <rect x="0" y="0" width="282" height="488" rx="47" fill="#382922"/>
+    <rect x="8" y="8" width="266" height="472" rx="40" fill="#FFF9F0"/>
+    <rect x="109" y="18" width="64" height="8" rx="4" fill="#392A23"/>
+    <text x="70" y="78" font-weight="700" font-size="25" fill="#402F25">收件箱</text>
+    <path d="M226 67h20m-20-6h20m-20 12h13" stroke="#6A574B" stroke-width="2.8" stroke-linecap="round"/>
+    <g transform="translate(26 103)"><rect width="230" height="62" rx="16" fill="#FFE1BB"/><circle cx="33" cy="31" r="18" fill="#DC6028"/><path d="M23 25h20v13H23zM23 25l10 8 10-8" fill="none" stroke="#FFFDF6" stroke-width="2.2" stroke-linejoin="round"/><path d="M66 23h96" stroke="#89745D" stroke-width="7" stroke-linecap="round"/><path d="M66 40h136" stroke="#C8B59F" stroke-width="5" stroke-linecap="round"/></g>
+    <g transform="translate(26 173)"><rect width="230" height="62" rx="16" fill="#F4EDE3"/><circle cx="33" cy="31" r="18" fill="#B9CFB7"/><path d="M23 25h20v13H23zM23 25l10 8 10-8" fill="none" stroke="#FFFDF6" stroke-width="2.2" stroke-linejoin="round"/><path d="M66 23h72" stroke="#89745D" stroke-width="7" stroke-linecap="round"/><path d="M66 40h109" stroke="#C8B59F" stroke-width="5" stroke-linecap="round"/></g>
+    <g transform="translate(26 243)"><rect width="230" height="62" rx="16" fill="#F4EDE3"/><circle cx="33" cy="31" r="18" fill="#D5C6B2"/><path d="M23 25h20v13H23zM23 25l10 8 10-8" fill="none" stroke="#FFFDF6" stroke-width="2.2" stroke-linejoin="round"/><path d="M66 23h109" stroke="#89745D" stroke-width="7" stroke-linecap="round"/><path d="M66 40h92" stroke="#C8B59F" stroke-width="5" stroke-linecap="round"/></g>
+    <g transform="translate(26 313)"><rect width="230" height="62" rx="16" fill="#F4EDE3"/><circle cx="33" cy="31" r="18" fill="#E2C498"/><path d="M23 25h20v13H23zM23 25l10 8 10-8" fill="none" stroke="#FFFDF6" stroke-width="2.2" stroke-linejoin="round"/><path d="M66 23h90" stroke="#89745D" stroke-width="7" stroke-linecap="round"/><path d="M66 40h126" stroke="#C8B59F" stroke-width="5" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(673 93)">
+    <rect x="3" y="8" width="267" height="106" rx="28" fill="#AB4A13" opacity=".14"/>
+    <path d="M0 28Q0 0 28 0H240Q268 0 268 28V78Q268 106 240 106H50L20 121V105Q0 102 0 78Z" fill="#FFF"/>
+    <text x="25" y="40" fill="#B8410E" font-size="20" font-weight="650">小橙小橙</text>
+    <text x="24" y="80" fill="#38271F" font-size="27" font-weight="650">打开 QQ 邮箱</text>
+  </g>
+  <g transform="translate(692 305)">
+    <rect x="2" y="8" width="365" height="107" rx="27" fill="#954419" opacity=".18"/>
+    <rect width="365" height="107" rx="27" fill="#30251F"/>
+    <circle cx="29" cy="32" r="5.5" fill="#FF9E55"/>
+    <text x="44" y="39" font-size="19" font-weight="600" fill="#FFC395">连续指挥</text>
+    <text x="23" y="80" font-size="26" font-weight="600" fill="#FFF9F0">第一封邮件是谁发的？</text>
+  </g>
+</g>
+</svg>

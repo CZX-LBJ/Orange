@@ -1,0 +1,1 @@
+Run one built-in fast flow in a single call: send_message, read_recent (latest messages for replying), summarize_chat, transfer (goes to the payment password screen or final confirmation page, never enters the password), Douyin/app search, read_screen, or custom steps. This is the fastest path for common phone tasks; it also opens the phone tools for follow-up.

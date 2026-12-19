@@ -1,0 +1,22 @@
+{
+  "app/libs/sherpa-onnx-2.0.3-static.aar": {
+    "size": 39999115,
+    "sha256": "7744a3a8f08f017d59c2d8ed8d9b700345561f5abe9f4e06dc6eaef3a0b977b4",
+    "url": "https://raw.githubusercontent.com/wangzan101/Mika/48467477a2566993919a8fc3ed3ae71bc4ef658c/app/libs/sherpa-onnx-2.0.3-static.aar"
+  },
+  "app/libs/tesseract4android-4.9.0.aar": {
+    "size": 12848454,
+    "sha256": "bce5d6413a1a5ae3d7240033fbbc851ba3217d0a08d9769400e17a077f42cb2a",
+    "url": "https://raw.githubusercontent.com/wangzan101/Mika/48467477a2566993919a8fc3ed3ae71bc4ef658c/app/libs/tesseract4android-4.9.0.aar"
+  },
+  "app/src/main/assets/runtime/rootfs.tar.xz": {
+    "size": 60659132,
+    "sha256": "7b1a5d5e336142c87098e4664a2f4a5babb2a860e5299ed0025581d2c7dbd866",
+    "url": "https://raw.githubusercontent.com/wangzan101/Mika/48467477a2566993919a8fc3ed3ae71bc4ef658c/app/src/main/assets/runtime/rootfs.tar.xz"
+  },
+  "app/src/main/assets/voice-models/bundled/sensevoice-small-int8/model.int8.onnx": {
+    "size": 239233841,
+    "sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+    "url": "https://github.com/wangzan101/Mika/releases/download/voice-models-v1/sensevoice-small-int8--model.int8.onnx"
+  }
+}

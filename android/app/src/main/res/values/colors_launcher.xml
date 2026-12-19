@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified by Orange contributors for 1.0.8-orange.9. Original Mika code: Apache-2.0. Orange changes: MIT. -->
+<!-- 桌面图标底色;由 tools/brand/build_icons.py 生成 -->
+<resources>
+    <color name="orange_launcher_background">#FF6A00</color>
+</resources>

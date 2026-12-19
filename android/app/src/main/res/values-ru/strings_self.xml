@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified by Orange contributors for 1.0.8-orange.9. Original Mika code: Apache-2.0. Orange changes: MIT. -->
+<resources>
+    <string name="self_notify_channel">Действия Orange</string>
+    <string name="self_notify_channel_desc">Что Orange открывает или просит посмотреть</string>
+    <string name="self_notify_open">Открыть</string>
+    <string name="self_screen_notice">Orange хочет показать %1$s</string>
+    <string name="self_file_notice">У Orange есть файл для вас</string>
+    <string name="self_file_failed">Не удалось открыть этот файл</string>
+    <string name="self_browser_notice">Нажмите, чтобы открыть %1$s в браузере</string>
+    <string name="self_browser_failed">Не удалось открыть эту страницу</string>
+</resources>

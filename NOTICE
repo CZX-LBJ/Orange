@@ -1,0 +1,30 @@
+Mika
+Copyright 2026 wangzan101
+
+Orange ships the Chinese Zipformer keyword spotter from k2-fsa / pkufool,
+sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01 (Apache License 2.0).
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/kws-models
+The packaged epoch-99 models and token list are unchanged, filenames shortened.
+The wake phrase list is specific to Orange.
+
+Orange 1.0.8-orange.9 is an independent Android distribution based on Mika
+v0.1.68 (commit 48467477a2566993919a8fc3ed3ae71bc4ef658c).
+https://github.com/wangzan101/Mika/tree/v0.1.68
+Upstream code is licensed under Apache-2.0. See android/licenses/Apache-2.0.txt.
+This fork is not an official Mika release.
+
+Original contributions by Orange contributors are offered under the MIT
+license in LICENSE. They include the continuous voice loop, display commands,
+local navigation and result verification, and Orange presentation changes.
+The MIT license applies only to rights held by the Orange contributors.
+A file-by-file inventory is in android/licenses/ORANGE-CHANGES.txt.
+
+The APK bundles SenseVoice Small by FunAudioLLM (Tongyi Lab, Alibaba Group).
+https://github.com/FunAudioLLM/SenseVoice
+ONNX model conversion by k2-fsa/sherpa-onnx. The weights and token data
+remain under the FunASR Model Open Source License Agreement v1.1, included at
+android/app/src/main/assets/voice-models/bundled/sensevoice-small-int8/LICENSE.
+
+Third-party components keep their own terms. See android/licenses/THIRD_PARTY_NOTICES.md.
+Corresponding sources for PRoot, talloc and runtime components are supplied
+with this release as Orange-1.0.8-orange.9-runtime-sources.tar.gz.

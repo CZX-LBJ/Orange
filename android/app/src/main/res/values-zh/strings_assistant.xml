@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified by Orange contributors for 1.0.8-orange.9. Original Mika code: Apache-2.0. Orange changes: MIT. -->
+<resources>
+    <string name="assistant_hint">说出指令，或在这里输入</string>
+    <string name="assistant_screen_busy">另一个任务正在操作主屏，请等它完成或先停止该任务。</string>
+    <string name="assistant_main_mode">当前屏幕</string>
+    <string name="chat_screen_real">真实屏幕</string>
+    <string name="chat_screen_connect">虚拟屏幕未连接，去设置</string>
+    <string name="chat_screen_accessibility">无障碍服务未就绪，去设置</string>
+    <string name="chat_screen_next">新任务将使用%1$s，当前任务保持不变</string>
+    <string name="assistant_fast">快速</string>
+    <string name="assistant_on_device">无障碍已连接，可直接操作当前屏幕，无需电脑。</string>
+    <string name="assistant_optional_connection">虚拟屏连接（可选）</string>
+    <string name="assistant_paced">常规</string>
+    <string name="assistant_virtual_mode">虚拟屏幕</string>
+    <string name="assistant_tip">轻触话筒说一句，停顿后执行。长按说话，松开发出。</string>
+    <string name="assistant_back">返回上页</string>
+    <string name="assistant_home">回到桌面</string>
+    <string name="assistant_down">向下翻页</string>
+    <string name="assistant_unavailable">请先解锁手机并开启 Orange 无障碍服务。</string>
+    <string name="assistant_blocked">当前界面不能执行此操作。</string>
+    <string name="assistant_ambiguous">找到多个同名应用，请指定要打开的应用。</string>
+    <string name="assistant_failed">没能完成这一步，请检查当前页面。</string>
+    <string name="assistant_no_entry">没找到可靠的搜索入口，已停止。</string>
+    <string name="assistant_no_input">未能确认搜索框或输入内容，已停止。</string>
+    <string name="assistant_no_result">已输入关键词，未能确认搜索结果。</string>
+    <string name="assistant_this_screen">这一屏</string>
+    <string name="assistant_screen_reading">正在读屏幕…</string>
+    <string name="assistant_screen_of">会带上 %1$s 这一屏</string>
+    <string name="assistant_screen_dropped">不带 %1$s 这一屏</string>
+    <string name="assistant_screen_blocked">看不到 %1$s 的屏幕</string>
+    <string name="assistant_screen_remove">不带</string>
+    <string name="assistant_screen_add">带上屏幕</string>
+    <string name="assistant_share_blocked">%1$s 还没开放给 Orange</string>
+    <string name="assistant_mic">点一下说话，停顿后执行</string>
+    <string name="assistant_shortcut">唤起助手</string>
+    <string name="assistant_role_title">设为默认数字助理</string>
+    <string name="assistant_role_on">用系统助理手势叫出 Orange，可选择带上当前屏幕</string>
+    <string name="assistant_role_off">把 Orange 设为默认数字助理，长按就能叫出，不用胶囊</string>
+    <string name="assistant_role_held">已设置</string>
+    <string name="assistant_role_not_held">未设置</string>
+    <string name="assistant_role_set_now">用内置助手一键设置</string>
+    <string name="assistant_role_set_failed">没设成功，请在系统设置里选 Orange。</string>
+</resources>
