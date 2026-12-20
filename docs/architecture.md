@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart TD
-    A(["小橙小橙"]) --> B["本机识别一句指令"]
+    A(["小橙小橙"]) --> B["本机检测人声与停顿，识别指令"]
     B --> C{"用户的意图"}
     C -->|切换屏幕| D["更新目标，清空旧页面待执行指令"]
     C -->|打开看屏执行| E{"系统共享授权"}
@@ -21,6 +21,12 @@ flowchart TD
     K --> B
     C -->|停止| L(["结束对话，回到等待唤醒"])
 ```
+
+## 唤醒后怎样接住第一句话
+
+[WakeAudio](../android/app/src/main/java/com/wangzan101/mika/assistant/live/WakeAudio.kt) 在等待唤醒时只检测关键词。唤醒后，Silero VAD 每次处理 32 毫秒的新音频，在约 480 毫秒的停顿后结束这一句。持续的环境声不再单凭音量决定一句话是否结束。
+
+如果唤醒和指令连在一起，识别器会先尝试整句话。如果没有识别出完整称呼，只有唤醒命中之后的音频可以单独重试。唤醒前已经说完的话不会作为指令提交。[语音边界测试](../android/app/src/test/java/com/wangzan101/mika/assistant/live/VoiceCaptureTest.kt)
 
 ## 分清输入、判断和执行
 

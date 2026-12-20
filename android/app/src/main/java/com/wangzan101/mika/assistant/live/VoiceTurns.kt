@@ -20,8 +20,8 @@ internal object VoiceTurns {
         data class Command(val text: String, val addressed: Boolean = false) : Action
     }
     private val punctuation = " \n\t。，,.！!、：:？?"
-    private val name = """小[橙城成程诚承丞澄晨陈辰乘呈臣沉尘]"""
-    private val wake = Regex("""^(?:$name|你好)[\s，,、。.!！]*$name""")
+    private val name = """小\s*[橙城成程诚承丞澄晨陈辰乘呈臣沉尘]"""
+    private val wake = Regex("""^(?:$name|你好)[\s，,、。.!！?？:：]*$name""")
     private val together = Regex("""^(?:开启|开始|进入)?(?:连续指挥|连续对话|连续模式|持续聆听)(?:模式)?(?:[，,。！!\s]+(.*))?$""")
     private val once = Regex("""^(?:单次模式|单句模式|就说一句|只说一句|只执行一次)[，,。！!\s]*(.*)$""")
     fun parse(transcript: String, first: Boolean): Action {
@@ -53,6 +53,21 @@ internal object VoiceTurns {
     private val followup = Regex("""^(?:那|再|现在|然后|接着|继续|接下来|好|，|。|\s)*(?:这[是个封条里张份篇段]|它[是说的]|看[看下第]|读|发件人|正文|主题|内容|谁发的|什么内容|什么意思|最上面|最下面|[上下一二两三四五六七八九十\d]+[个封条项篇张行]|第[一二两三四五六七八九十\d]|[点选]它|[点选]这|[点选]那|点进|能帮我|告诉我|换成|改成|有几|多少|具体|详细|为什么|哪一|哪个|是[谁什么]|什么意思|再说一遍)""")
     private val followUp = Regex("""^(?:请)?(?:帮我|给我)?(?:再|继续|然后|接着)?(?:搜索一下|搜一下|搜一搜|搜索|查找|搜)[，,：:\s]*([\p{L}\p{N} ._-]{1,40})$""")
     fun bareSearch(text: String) = followUp.matchEntire(text)?.groupValues?.get(1)?.trim()
+}
+
+/**
+ * The keyword detector and ASR are independent. If ASR missed the name, the only
+ * safe retry is audio that arrived *after* the keyword hit. Never strip the guard
+ * from a transcript that includes pre-wake audio.
+ */
+internal suspend fun decodeVoiceClip(
+    pcm: ShortArray, wakeSamples: Int, transcribe: suspend (ShortArray) -> String,
+): String {
+    val words = transcribe(pcm)
+    if (wakeSamples <= 0 || VoiceTurns.parse(words, first = true) != VoiceTurns.Action.Wait) return words
+    // Wake alone typically ends in 480 ms of quiet. Do not decode that silence as a request.
+    if (pcm.size - wakeSamples < 16_000 * 650 / 1000) return ""
+    return transcribe(pcm.copyOfRange(wakeSamples, pcm.size))
 }
 
 /** Reassemble decoder windows, including long uninterrupted speech, without sending fragments. */

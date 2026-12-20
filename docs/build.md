@@ -1,13 +1,13 @@
-# 构建 Orange 108
+# 构建 Orange 109
 
-仓库只放当前 Android 源码和开发所需文件。APK 和运行环境对应源码请从 [v1.0.8-orange.9](https://github.com/CZX-LBJ/Orange/releases/tag/v1.0.8-orange.9) 下载。根目录下的 `android/` 是 Gradle 工程，Android Studio 也请打开这个目录。
+仓库只放当前 Android 源码和开发所需文件。APK 和运行环境对应源码请从 [v1.0.9-orange.10](https://github.com/CZX-LBJ/Orange/releases/tag/v1.0.9-orange.10) 下载。根目录下的 `android/` 是 Gradle 工程，Android Studio 也请打开这个目录。
 
 ## 本地构建
 
 准备 JDK 17、Android SDK Platform 36、Python 3.10 或更高版本。设置 `JAVA_HOME` 和 `ANDROID_HOME`，或在本机的 `android/local.properties` 指定 SDK。首次构建需要联网下载依赖。
 
 ```bash
-git clone --depth 1 --branch v1.0.8-orange.9 https://github.com/CZX-LBJ/Orange.git
+git clone --depth 1 --branch v1.0.9-orange.10 https://github.com/CZX-LBJ/Orange.git
 cd Orange/android
 python3 tools/prepare.py
 ./gradlew :app:assemblePerf
@@ -23,7 +23,7 @@ py -3 tools/prepare.py
 
 输出目录为 `app/build/outputs/apk/perf/`。优先安装 `app-arm64-v8a-perf.apk`，另一份是 `app-universal-perf.apk`。两个文件都可独立安装。
 
-**签名与数据。** 108 是体验版，采用 Android 调试证书签名的 perf 构建。私钥不在仓库中。自行构建的包使用自己的本地证书，通常不能覆盖安装下载的 APK。希望并行安装测试时，构建命令加上 `-PdevInstall`，使用独立的 `.dev` 应用 ID。卸载前请先备份自己的数据。
+**签名与数据。** 109 是体验版，采用 Android 调试证书签名的 perf 构建。私钥不在仓库中。自行构建的包使用自己的本地证书，通常不能覆盖安装下载的 APK。希望并行安装测试时，构建命令加上 `-PdevInstall`，使用独立的 `.dev` 应用 ID。卸载前请先备份自己的数据。
 
 ## 为什么要运行 prepare.py
 
@@ -37,12 +37,12 @@ python3 tools/prepare.py --check
 
 ## 快速检查
 
-在 `android/` 下运行单元测试。以下命令只验证语音分流、人名搜索和页面读取，无法替代真机测试。
+在 `android/` 下运行单元测试。以下命令只验证语音分段、指令分流、人名搜索和页面读取，无法替代真机测试。
 
 ```bash
-./gradlew :app:testDebugUnitTest --tests '*VoiceTurnsTest' --tests '*PersonSearchTest' --tests '*LiveReadTest'
+./gradlew :app:testDebugUnitTest --tests '*VoiceCaptureTest' --tests '*VoiceTurnsTest' --tests '*PersonSearchTest' --tests '*LiveReadTest'
 ```
 
-发布页提供 `SHA256SUMS.txt`。Linux 下载对应文件后可运行 `sha256sum --check --ignore-missing SHA256SUMS.txt`。Windows 可用 `Get-FileHash -Algorithm SHA256 .\Orange-1.0.8-orange.9-arm64-v8a.apk` 比对。
+发布页提供 `SHA256SUMS.txt`。Linux 下载对应文件后可运行 `sha256sum --check --ignore-missing SHA256SUMS.txt`。Windows 可用 `Get-FileHash -Algorithm SHA256 .\Orange-1.0.9-orange.10-arm64-v8a.apk` 比对。
 
-内置运行环境各有独立许可。请一并查看 [NOTICE](../NOTICE)、[第三方声明](../android/licenses/THIRD_PARTY_NOTICES.md)、[构建脚本](../android/tools/sandbox/) 和发布页的 `Orange-1.0.8-orange.9-runtime-sources.tar.gz`。
+内置运行环境各有独立许可。请一并查看 [NOTICE](../NOTICE)、[第三方声明](../android/licenses/THIRD_PARTY_NOTICES.md)、[构建脚本](../android/tools/sandbox/) 和发布页的 `Orange-1.0.9-orange.10-runtime-sources.tar.gz`。

@@ -1,4 +1,4 @@
-// Modified by Orange contributors for 1.0.8-orange.9. Original Mika code: Apache-2.0. Orange changes: MIT.
+// Modified by Orange contributors for 1.0.9-orange.10. Original Mika code: Apache-2.0. Orange changes: MIT.
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -20,8 +20,8 @@ android {
         applicationId = "com.orange.agent"
         minSdk = 29
         targetSdk = 35
-        versionCode = 108
-        versionName = "1.0.8-orange.9"
+        versionCode = 109
+        versionName = "1.0.9-orange.10"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GIT_HASH", "\"$gitHash\"")
         // 关于页版本号后的 Beta 标记;出正式版时改成 false

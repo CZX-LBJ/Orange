@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Restore build inputs, verifying every file against the Orange 108 manifest."""
+"""Restore build inputs, verifying every file against the Orange 109 manifest."""
 import argparse
 import hashlib
 import json
@@ -38,7 +38,7 @@ def prepare(name, spec, offline):
         with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
             candidate = Path(tmp) / "asset"
             try:
-                req = urllib.request.Request(spec["url"], headers={"User-Agent": "Orange-build/108"})
+                req = urllib.request.Request(spec["url"], headers={"User-Agent": "Orange-build/109"})
                 with urllib.request.urlopen(req, timeout=120) as response, candidate.open("wb") as out:
                     while True:
                         block = response.read(1024 * 1024)

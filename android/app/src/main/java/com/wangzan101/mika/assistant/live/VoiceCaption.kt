@@ -71,6 +71,11 @@ internal object VoiceCaption {
         if (body.isBlank()) show("", version)
     }
 
+    fun hint(message: String) {
+        if (body.isBlank() && heard.isBlank() && HandsFree.listening)
+            show(message, version, 2600)
+    }
+
     fun show(message: String, token: Long = version, ms: Long = 7800, privatePackage: String? = null) {
         if (token != version) return
         val service = ScreenAccessibility.instance.value ?: return
@@ -181,6 +186,7 @@ internal object VoiceCaption {
     @Composable private fun Content() {
         val mode by HandsFree.state.collectAsState()
         val speaking by HandsFree.speaking.collectAsState()
+        val decoding by HandsFree.decoding.collectAsState()
         val sharing by com.wangzan101.mika.screenread.VoiceShare.sharing.collectAsState()
         val retry by com.wangzan101.mika.screenread.VoiceShare.retry.collectAsState()
         val live = mode == Mode.Continuous || mode == Mode.Once
@@ -192,6 +198,7 @@ internal object VoiceCaption {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(when {
                     speaking && live -> "●  正在听…"
+                    decoding && live -> "●  正在识别…"
                     sharing -> "●  连续看屏"
                     mode == Mode.Continuous -> if (main) "●  连续指挥" else "●  虚拟屏指挥"
                     mode == Mode.Once -> "●  我在听"

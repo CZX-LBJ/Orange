@@ -1,4 +1,4 @@
-// Modified by Orange contributors for 1.0.8-orange.9. Original Mika code: Apache-2.0. Orange changes: MIT.
+// Modified by Orange contributors for 1.0.9-orange.10. Original Mika code: Apache-2.0. Orange changes: MIT.
 package com.wangzan101.mika.about.ui
 
 import com.wangzan101.mika.R
@@ -51,6 +51,7 @@ object Licenses {
 
     val ENTRIES: List<Entry> get() = listOf(
         Entry("Orange", "Apache-2.0", tr(R.string.licenses_note_mika)),
+        Entry("Silero VAD", "MIT", "v5.1.2 · Copyright (c) 2020-present Silero Team. https://github.com/snakers4/silero-vad"),
         Entry("PRoot", "GPL-2.0-or-later", tr(R.string.licenses_note_proot, "5.4.0", GPL_SOURCE_OFFER)),
         Entry("talloc", "LGPL-3.0-or-later", tr(R.string.licenses_note_talloc, "2.4.3")),
         Entry("Apache Commons Compress", "Apache-2.0", tr(R.string.licenses_note_commons_compress, ASF_2002)),

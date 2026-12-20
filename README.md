@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/CZX-LBJ/Orange/releases/download/v1.0.8-orange.9/Orange-1.0.8-orange.9-arm64-v8a.apk">下载 Android 版 · ARM64</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/CZX-LBJ/Orange/releases/download/v1.0.8-orange.9/Orange-1.0.8-orange.9-universal.apk">通用 APK</a>
-  &nbsp; · &nbsp; <a href="https://github.com/CZX-LBJ/Orange/releases/tag/v1.0.8-orange.9">版本说明与校验</a>
+  <strong><a href="https://github.com/CZX-LBJ/Orange/releases/download/v1.0.9-orange.10/Orange-1.0.9-orange.10-arm64-v8a.apk">下载 Android 版 · ARM64</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/CZX-LBJ/Orange/releases/download/v1.0.9-orange.10/Orange-1.0.9-orange.10-universal.apk">通用 APK</a>
+  &nbsp; · &nbsp; <a href="https://github.com/CZX-LBJ/Orange/releases/tag/v1.0.9-orange.10">版本说明与校验</a>
   &nbsp; · &nbsp; <a href="docs/build.md">从源码构建</a>
 </p>
 
@@ -21,6 +21,12 @@
 
 这组指令可以分开说。小橙会根据**刚刚打开的页面**处理“第一封”和“这封”。邮箱示例需要已登录的 QQ 邮箱，且列表和正文能被系统读取。
 
+### 1.0.9 · 喊完名字，停一下再说也可以
+
+说“小橙小橙”，看到浮窗后再说“打开计算器”，接着说“返回桌面”。也可以一口气说“小橙小橙，打开计算器”。小橙在手机上判断人声和停顿，减少风扇声等持续噪声造成的等待。浮窗会显示“正在听”和“正在识别”。
+
+两条独立指令之间留出约半秒。停顿太短时，识别器可能把它们合成一句。[查看语音使用说明](docs/usage.md)
+
 ## 为什么做 Orange
 
 | 日常使用中的问题 | 小橙的做法 |
@@ -32,7 +38,7 @@
 
 ## 开始使用
 
-1. **安装。** 现代 Android 手机优先选 [ARM64 安装包](https://github.com/CZX-LBJ/Orange/releases/download/v1.0.8-orange.9/Orange-1.0.8-orange.9-arm64-v8a.apk)。手机操作功能需要 Android 12 或更新版本，推荐 Android 14 及以上。离线中文语音所需的原生库面向 ARM64，通用包不代表所有架构都有完整语音能力。
+1. **安装。** 现代 Android 手机优先选 [ARM64 安装包](https://github.com/CZX-LBJ/Orange/releases/download/v1.0.9-orange.10/Orange-1.0.9-orange.10-arm64-v8a.apk)。手机操作功能需要 Android 12 或更新版本，推荐 Android 14 及以上。离线中文语音所需的原生库面向 ARM64，通用包不代表所有架构都有完整语音能力。
 2. **开启语音。** 在「设置 → 手机操作」开启 Orange 无障碍服务和语音唤醒，允许麦克风与通知。需要复杂任务时，在「设置 → 模型」配置自己的模型服务。
 3. **切到另一款应用。** 保持手机解锁，说“小橙小橙，打开抖音”。等页面出现，接着说“搜索人民日报”，再说“看一下搜索结果”。说“停止”回到等待唤醒。
 

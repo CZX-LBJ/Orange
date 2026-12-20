@@ -1,4 +1,4 @@
-Changes to Mika v0.1.68 by Orange contributors, version 1.0.8-orange.9.
+Changes to Mika v0.1.68 by Orange contributors, version 1.0.9-orange.10.
 All paths below are relative to android/. Original Mika material remains
 Apache-2.0. Orange-authored contributions are MIT. Third-party materials
 retain their respective licenses. Resource prompts and test data are listed
@@ -195,6 +195,7 @@ app/src/main/java/com/wangzan101/mika/voice/FunAsrProtocol.kt
 app/src/main/java/com/wangzan101/mika/voice/SpeechEndDetector.kt
 app/src/main/java/com/wangzan101/mika/voice/SystemSpeech.kt
 app/src/main/java/com/wangzan101/mika/voice/cascade/CascadeEngine.kt
+app/src/main/java/com/wangzan101/mika/voice/cascade/UtteranceDetector.kt
 app/src/main/java/com/wangzan101/mika/wechat/WechatChannel.kt
 app/src/main/java/com/wangzan101/mika/wechat/WechatRuntime.kt
 app/src/main/res/drawable/ic_notification.xml
@@ -1305,10 +1306,12 @@ licenses/THIRD_PARTY_NOTICES.md
 settings.gradle.kts
 
 Added files, including separately licensed assets described in NOTICE
+app/src/main/assets/licenses/Silero-VAD.txt
 app/src/main/assets/orange-kws/decoder.onnx
 app/src/main/assets/orange-kws/encoder.onnx
 app/src/main/assets/orange-kws/joiner.onnx
 app/src/main/assets/orange-kws/keywords.txt
+app/src/main/assets/orange-kws/silero-v5.onnx
 app/src/main/assets/orange-kws/tokens.txt
 app/src/main/assets/voice-models/bundled/sensevoice-small-int8/LICENSE
 app/src/main/assets/voice-models/bundled/sensevoice-small-int8/tokens.txt
@@ -1345,6 +1348,7 @@ app/src/main/res/drawable/orange_launcher_foreground.xml
 app/src/main/res/values-zh/strings_orange.xml
 app/src/main/res/values/strings_orange.xml
 app/src/test/java/com/wangzan101/mika/assistant/live/VisibleMailTest.kt
+app/src/test/java/com/wangzan101/mika/assistant/live/VoiceCaptureTest.kt
 app/src/test/java/com/wangzan101/mika/assistant/live/VoiceTurnsTest.kt
 app/src/test/java/com/wangzan101/mika/assistant/live/WeChatNoticesTest.kt
 app/src/test/java/com/wangzan101/mika/cap/phone/a11y/PrimaryAppTest.kt

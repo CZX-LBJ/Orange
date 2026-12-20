@@ -1,3 +1,4 @@
+// Modified by Orange contributors for 1.0.9-orange.10. Original Mika code: Apache-2.0. Orange changes: MIT.
 package com.wangzan101.mika.voice.cascade
 
 import com.wangzan101.mika.core.model.Pcm16
@@ -52,14 +53,15 @@ class UtteranceDetector(
      * Pushes one frame. [strict] raises the bar (used while the assistant is speaking). On [Signal.Start] the
      * caller takes [takePreroll] (which already includes this frame); on [Signal.Speech] it forwards the frame.
      */
-    fun push(frame: ShortArray, strict: Boolean = false): Signal {
+    fun push(frame: ShortArray, strict: Boolean = false, voiceProbability: Float? = null): Signal {
         if (frame.isEmpty()) return if (inSpeech) Signal.Speech else Signal.None
         val ms = frame.size * 1000 / sampleRate
         val level = Pcm16.level(frame)
         if (!inSpeech) {
             remember(frame)
             val start = maxOf(floor * START_RATIO, minStart) * if (strict) STRICT_RATIO else 1f
-            if (level > start) voicedMs += ms else {
+            val voiced = voiceProbability?.let { it >= 0.38f } ?: (level > start)
+            if (voiced) voicedMs += ms else {
                 voicedMs = 0
                 // Track the room: fall fast, rise slowly, only while nobody is talking.
                 floor = if (level < floor) floor * 0.9f + level * 0.1f else floor * 0.995f + level * 0.005f
@@ -78,7 +80,8 @@ class UtteranceDetector(
         utteranceMs += ms
         speechLevel = if (level > speechLevel) speechLevel * 0.7f + level * 0.3f else speechLevel * SPEECH_DECAY
         val keep = maxOf(floor * KEEP_RATIO, minKeep, speechLevel * relativeKeep)
-        if (level > keep) {
+        val continuing = voiceProbability?.let { it >= 0.18f } ?: (level > keep)
+        if (continuing) {
             speechBreakoutMs += ms
             // Only cancel the silence countdown if the sound persists for minSpeechMs (genuine speech resumed),
             // rather than a transient line pop, breath, or acoustic glitch.

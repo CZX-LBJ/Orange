@@ -27,6 +27,8 @@ import com.wangzan101.mika.screenread.VoiceShare
 import com.wangzan101.mika.voice.PcmRecorder
 import com.wangzan101.mika.voice.model.VoiceModelEnvironment
 import com.wangzan101.mika.voice.ondevice.OnDeviceEngines
+import com.wangzan101.mika.voice.ondevice.OnDeviceSttException
+import com.wangzan101.mika.voice.ondevice.InstalledVoicePack
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,6 +37,7 @@ import java.util.UUID
 internal object HandsFree {
     val state = MutableStateFlow(Mode.Off)
     val speaking = MutableStateFlow(false)
+    val decoding = MutableStateFlow(false)
     val listening get() = state.value == Mode.Continuous || state.value == Mode.Once
     var current: HandsFreeService? = null
     @Volatile var manualMic = false
@@ -275,7 +278,21 @@ class HandsFreeService : Service() {
     private suspend fun runMicrophone() {
         val env = VoiceModelEnvironment.get(this)
         val entry = requireNotNull(env.voicePackCatalog?.invoke()?.entry("sensevoice-small-int8"))
-        val pack = requireNotNull(env.voicePacks?.installed(entry))
+        val store = requireNotNull(env.voicePacks)
+        // First launch extracts and verifies the bundled model on a separate startup worker.
+        // Don't race that worker by starting a second extraction, or hold the microphone while waiting.
+        val pack = store.installed(entry) ?: run {
+            withContext(Dispatchers.Main) {
+                Toast.makeText(this@HandsFreeService, "正在准备离线语音，完成后自动开始聆听", Toast.LENGTH_SHORT).show()
+            }
+            requireNotNull(awaitVoicePack { store.installed(entry) })
+        }
+        VoiceActivity(assets).use { activity ->
+            runMicrophone(activity, pack)
+        }
+    }
+
+    private suspend fun runMicrophone(activity: VoiceActivity, pack: InstalledVoicePack) {
         KeywordGate(assets).use { gate ->
             var retries = 0
             while (currentCoroutineContext().isActive) {
@@ -297,7 +314,7 @@ class HandsFreeService : Service() {
                             if (HandsFree.state.value == Mode.Paused && canListen()) change(resumeMode)
                         }
                         android.util.Log.i("OrangeWake", "Local wake detector ready")
-                        capture(mic, gate, pack)
+                        capture(mic, gate, activity, pack)
                     }
                 } finally {
                     mic.cancel()
@@ -309,35 +326,58 @@ class HandsFreeService : Service() {
         }
     }
 
-    private data class Clip(val id: Long, val first: Boolean, val last: Boolean, val data: ShortArray)
+    private data class Clip(val id: Long, val wakeSamples: Int, val last: Boolean, val data: ShortArray)
 
-    private suspend fun capture(mic: PcmRecorder, gate: KeywordGate,
-        pack: com.wangzan101.mika.voice.ondevice.InstalledVoicePack) = coroutineScope {
+    private suspend fun capture(mic: PcmRecorder, gate: KeywordGate, activity: VoiceActivity,
+        pack: InstalledVoicePack) = coroutineScope {
         val clips = Channel<Clip>(8)
         val decoder = launch {
             var id = -1L
             var text = VoiceText()
+            var discardRemainder = false
             for (clip in clips) {
                 if (clip.id != generation || !canListen()) continue
-                if (id != clip.id) { text = VoiceText(); id = clip.id }
-                val result = OnDeviceEngines.shared.engine(pack).transcribe(clip.data, "zh")
+                if (id != clip.id) { text = VoiceText(); id = clip.id; discardRemainder = false }
+                if (discardRemainder) {
+                    discardRemainder = !clip.last
+                    continue
+                }
+                HandsFree.decoding.value = true
+                val result = try {
+                    decodeVoiceClip(clip.data, clip.wakeSamples) { pcm ->
+                        OnDeviceEngines.shared.engine(pack).transcribe(pcm, "zh")
+                    }
+                } catch (e: OnDeviceSttException) {
+                    android.util.Log.w("OrangeWake", "Local transcription failed: ${e.kind}")
+                    text = VoiceText()
+                    discardRemainder = !clip.last
+                    withContext(Dispatchers.Main) {
+                        if (clip.id == generation && canListen() && HandsFree.listening)
+                            VoiceCaption.show("这句识别失败了，请直接再说一次。")
+                    }
+                    continue
+                } finally {
+                    HandsFree.decoding.value = false
+                }
                 val words = text.add(result, clip.last) ?: continue
                 withContext(Dispatchers.Main) {
-                    if (clip.id == generation && canListen() && HandsFree.listening)
-                        accept(VoiceTurns.parse(words, clip.first))
+                    if (clip.id == generation && canListen() && HandsFree.listening) {
+                        val action = VoiceTurns.parse(words, first = false)
+                        if (action == Action.Wait && words.isBlank() && clip.wakeSamples == 0 && pending == 0)
+                            VoiceCaption.hint("没听清，请直接再说一遍")
+                        accept(action)
+                    }
                 }
             }
         }
         val recent = ArrayDeque<ShortArray>()
         var local = -1L
-        var first = false
         var frames: SpeechFrames? = null
         fun process(pcm: ShortArray) {
             val detector = frames ?: return
             val wasSpeaking = detector.speaking
             detector.push(pcm) { samples, last ->
-                check(clips.trySend(Clip(local, first, last, samples)).isSuccess)
-                if (last) first = false
+                check(clips.trySend(Clip(local, detector.wakeSamples, last, samples)).isSuccess)
             }
             if (local == generation && wasSpeaking != detector.speaking) HandsFree.speaking.value = detector.speaking
         }
@@ -349,8 +389,7 @@ class HandsFreeService : Service() {
                     local = generation
                     gate.reset()
                     recent.clear()
-                    first = false
-                    frames = if (HandsFree.listening) SpeechFrames() else null
+                    frames = if (HandsFree.listening) activity.session() else null
                 }
                 if (HandsFree.state.value == Mode.Wake) {
                     recent.addLast(frame)
@@ -359,23 +398,17 @@ class HandsFreeService : Service() {
                     val woke = withContext(Dispatchers.Main) {
                         if (local != generation || !canListen() || closing) false else {
                             state(VoiceTurns.onWake)
+                            VoiceCaption.reset()
                             VoiceCaption.listen()
                             true
                         }
                     }
                     if (!woke) continue
                     OnDeviceEngines.shared.prewarm(pack)
-                    first = true
-                    frames = SpeechFrames()
-                    // Never release an earlier, complete ambient utterance into the command queue.
-                    val buffered = recent.toList()
-                    val history = SpeechFrames()
-                    var after = 0
-                    buffered.forEachIndexed { index, chunk ->
-                        history.push(chunk) { _, last -> if (last) after = index + 1 }
-                    }
-                    buffered.drop(after).forEach(::process)
-                    if (after == buffered.size) first = false
+                    val detector = activity.session()
+                    detector.prime(recent)
+                    frames = detector
+                    if (local == generation) HandsFree.speaking.value = detector.speaking
                     recent.clear()
                 } else if (HandsFree.listening) {
                     process(frame)
@@ -420,7 +453,7 @@ class HandsFreeService : Service() {
                 else if (HandsFree.state.value == Mode.Once) {
                     VoiceCaption.show("没有听清指令，请说「帮我…」或重新叫小橙。")
                     timeout(generation)
-                }
+                } else if (pending == 0) VoiceCaption.hint("没听出要做什么，请直接说「打开…」或「帮我…」")
             }
         }
     }

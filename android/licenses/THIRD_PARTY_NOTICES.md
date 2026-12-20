@@ -1,6 +1,14 @@
-> Updated for Orange 1.0.8-orange.9. The Orange APK bundles SenseVoice Small and the Chinese keyword spotter. The source archive for native and runtime components is named Orange-1.0.8-orange.9-runtime-sources.tar.gz. See ../../NOTICE for attribution.
+> Updated for Orange 1.0.9-orange.10. The Orange APK bundles Silero VAD, SenseVoice Small and the Chinese keyword spotter. The source archive for native and runtime components is named Orange-1.0.9-orange.10-runtime-sources.tar.gz. See ../../NOTICE for attribution.
 
 # Third-party notices
+
+## Silero VAD
+
+- Source: https://github.com/snakers4/silero-vad/blob/6478567951ae5c9979ad7b234185b5515f4be7a1/src/silero_vad/data/silero_vad.onnx
+- Version: 5.1.2, unchanged model renamed to `orange-kws/silero-v5.onnx`
+- SHA-256: `2623a2953f6ff3d2c1e61740c6cdb7168133479b267dfef114a4a3cc5bdd788f`
+- License: [MIT](../app/src/main/assets/licenses/Silero-VAD.txt), Copyright (c) 2020-present Silero Team.
+- Usage: local speech detection during active voice commands.
 
 ## 通话功能（calls/）实现
 
@@ -409,7 +417,7 @@ SOFTWARE.
 
 - Project: https://github.com/FunAudioLLM/SenseVoice(FunAudioLLM,阿里巴巴集团通义实验室);ONNX 转换:k2-fsa/sherpa-onnx
 - License: FunASR Model License 1.1(FunASR 模型开源协议 1.1);Copyright (C) 2023-2028 Alibaba Group
-- Usage: Orange 108 随 APK 提供 `sensevoice-small-int8` 语音包,模型文件和这份许可证一起存到手机上,用于本机离线识别。模型名称和出处按协议 2.2 保留。
+- Usage: Orange 109 随 APK 提供 `sensevoice-small-int8` 语音包,模型文件和这份许可证一起存到手机上,用于本机离线识别。模型名称和出处按协议 2.2 保留。
 
 ```
 FunASR Model Open Source License Agreement
