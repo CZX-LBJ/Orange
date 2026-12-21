@@ -9,7 +9,11 @@
   &nbsp; · &nbsp; <a href="docs/build.md">从源码构建</a>
 </p>
 
-# Orange 小橙
+# Orange 小橙｜在 Android 上，体验类似 Skydive 的语音操作
+
+**快速了解：** Android 12+（推荐 Android 14+），优先选择 ARM64 安装包。使用前开启无障碍服务和语音唤醒，并授权麦克风与通知。复杂任务可能将页面文字、截图和指令发送给所配置的模型；本地唤醒不等于所有任务离线。
+
+**English:** Orange is a Chinese-language Android voice assistant built on Mika. Wake it once and give successive voice commands in your current app. Requires Android 12+ (14+ recommended); ARM64 is preferred. Complex tasks may send screen text, screenshots and commands to your configured model.
 
 **在手机上，看到哪一步，就说下一步。** Orange 是一款基于 [Mika](https://github.com/wangzan101/Mika/tree/v0.1.68) 开发的 Android 中文语音助手。它能在其他应用上方显示结果，等你继续下指令。默认操作真实屏幕，唤醒时不申请整屏共享。
 
